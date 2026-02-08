@@ -1,0 +1,22 @@
+ALARM SOUND PLACEHOLDER
+
+To enable alarm functionality, you need to add an alarm sound file.
+
+INSTRUCTIONS:
+1. Download or create an alarm sound (MP3 or OGG format)
+2. Rename it to: alarm.mp3
+3. Place it in this directory (/public/)
+4. Delete this placeholder file
+
+SUGGESTED SOURCES FOR FREE ALARM SOUNDS:
+- https://freesound.org/
+- https://pixabay.com/sound-effects/
+- https://soundbible.com/
+
+RECOMMENDED SPECIFICATIONS:
+- Format: MP3 or OGG
+- Duration: 2-5 seconds
+- Volume: Moderate (not too harsh)
+- Type: Bell, chime, or pleasant beep
+
+The app will still function without the alarm sound, but you'll only get visual notifications.

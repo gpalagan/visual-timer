@@ -1,0 +1,27 @@
+use std::fs;
+
+// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
+#[tauri::command]
+fn greet(name: &str) -> String {
+    format!("Hello, {}! You've been greeted from Rust!", name)
+}
+
+#[tauri::command]
+fn sync_widget_state(minutes: u32, seconds: u32, running: bool) -> Result<(), String> {
+    let state = format!(
+        r#"{{"m":{},"s":{},"r":{}}}"#,
+        minutes, seconds, running
+    );
+    fs::write("/tmp/g-timer-state.json", state)
+        .map_err(|e| e.to_string())
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_notification::init())
+        .invoke_handler(tauri::generate_handler![greet, sync_widget_state])
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
+}
